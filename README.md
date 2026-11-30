@@ -59,3 +59,29 @@ Notebook ini berisi analisis data eksploratif (EDA) dan lanjutan untuk dataset p
 #### **D. Perbedaan Harga Berdasarkan Platform Rilis (One-way ANOVA + Post-hoc Tukey)**
 * **Hasil:** Terdapat perbedaan harga rata-rata yang signifikan berdasarkan platform rilis ($p < 0.05$).
 * **Bahasa Bisnis:** Uji lanjutan Tukey HSD mengonfirmasi bahwa game yang dirilis secara multi-platform (`windows;mac;linux`) memiliki harga rata-rata yang signifikan lebih tinggi dibanding game yang eksklusif di `windows`. Portabilitas antar-platform memberikan nilai tambah yang memungkinkan pengembang menetapkan harga premium.
+
+### Milestone 3
+
+#### **1. Validasi Central Limit Theorem (Sampling Distribution)**
+* **Populasi Harga (`price`)**: Rata-rata populasi sebesar **$6.0782 USD** dengan standar deviasi **$7.8748 USD**.
+* **Konvergensi Standard Error (SE)**: Simulasi 2.000 kali pengambilan sampel menunjukkan nilai SE empiris menyusut seiring bertambahnya ukuran sampel dan sangat mendekati nilai SE teoritis:
+  * **$n = 30$**: SE Empiris = `1.4094` vs SE Teori = `1.4377`
+  * **$n = 300$**: SE Empiris = `0.4519` vs SE Teori = `0.4547`
+  * **$n = 3000$**: SE Empiris = `0.1447` vs SE Teori = `0.1438`
+* **Implikasi**: Semakin besar ukuran sampel yang diambil, distribusi rata-rata sampel semakin mengerucut mendekati rata-rata populasi aslinya dan membentuk distribusi normal.
+
+#### **2. Estimasi Selisih Harga: Teori vs Bootstrap (95% CI)**
+* **Perbandingan Grup**: Rata-rata harga game eksklusif `windows` adalah **$6.0091 USD** ($n = 18.398$), sedangkan game multiplatform `windows;mac;linux` adalah **$6.4798 USD** ($n = 4.623$), menghasilkan selisih rata-rata aktual sebesar **$-0.4706 USD$**.
+* **Konsistensi Metode**:
+  * **95% CI (Bootstrap 2.000 resamples)**: **(-0.6778, -0.2620) USD**
+  * **95% CI (Rumus Teori Welch t-interval)**: **(-0.6786, -0.2626) USD**
+* **Implikasi**: Karena seluruh interval berada di bawah 0 (negatif), terbukti secara konsisten bahwa game multiplatform memiliki harga rata-rata yang signifikan lebih tinggi (sekitar $0.47 USD) dibandingkan game khusus Windows.
+
+#### **3. Power Analysis & Evaluasi Ukuran Sampel**
+* **Kebutuhan Sampel Ideal**: Untuk mendeteksi *Minimum Detectable Effect* (MDE) sebesar **$0.20 USD** (*Cohen's d* = `0.0258`) dengan Power 80% dan Alpha 5%, dibutuhkan minimal **23.621 sampel per grup**.
+* **Evaluasi Risiko**: Jumlah sampel aktual pada grup multiplatform ($n = 4.623$) masih di bawah kebutuhan ideal tersebut sehingga secara teoretis memiliki risiko *Type II Error* jika efeknya kecil. Namun, karena selisih harga aktual ($0.4706 USD$) jauh melampaui batas MDE ($0.20 USD$), perbedaan tersebut tetap terdeteksi secara signifikan.
+
+#### **4. Rekomendasi Keputusan Bisnis (Ship or Not)**
+| Eksperimen / Perbandingan | Batas Bawah CI (95%) | Batas Atas CI (95%) | Target Praktis (MDE) | Keputusan | Justifikasi & Risiko |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Harga Game (`windows` vs `windows;mac;linux`)** | -0.6778 USD | -0.2620 USD | $\pm$ 0.20 USD | **SHIP** | Rentang CI sepenuhnya negatif dan melampaui batas MDE (-0.20 USD). Rilis multiplatform direkomendasikan karena segmen pasar lintas sistem operasi mampu menyerap harga jual rata-rata yang lebih tinggi, dengan catatan perlu mempertimbangkan biaya *porting* ke Mac dan Linux. |
