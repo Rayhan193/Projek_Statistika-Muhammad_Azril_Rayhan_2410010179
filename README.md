@@ -1,4 +1,4 @@
-# Analisis Dataset Steam — Milestone 1 & 2
+# Analisis Dataset Steam — Milestone 1 - 3
 
 Notebook ini berisi analisis data eksploratif (EDA) dan lanjutan untuk dataset platform game Steam. Dokumentasi di bawah ini menjelaskan tentang dataset, sumber, cara menjalankan program, serta ringkasan temuan utama pada setiap milestone.
 
